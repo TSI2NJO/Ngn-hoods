@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>MDG ODDS COLLECTOR 261</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><small>COLLECTE LOCALE · SANS API</small><h1>MDG ODDS COLLECTOR 261</h1></div>
+  <span id="connection" class="pill">Hors ligne prêt</span>
+</header>
+<main>
+  <section class="notice"><b>Version PWA de départ</b><p>Les données sont enregistrées sur cet appareil. Cette version ne lit pas automatiquement Bet261 : une page web ne peut pas accéder au contenu d'un autre domaine. Saisis les données ici ou importe un JSON. L'automatisation Bet261 nécessitera ensuite un compagnon navigateur ou une WebView Android.</p>
+  <a href="https://bet261.mg/virtual/category/instant-league/8035/matches" target="_blank" rel="noopener">Ouvrir Bet261 ↗</a></section>
+
+  <nav>
+    <button class="tab active" data-tab="collect">Collecte</button>
+    <button class="tab" data-tab="matches">Matchs</button>
+    <button class="tab" data-tab="data">Données / Export</button>
+  </nav>
+
+  <section id="collect" class="panel">
+    <h2>Ajouter un match</h2>
+    <form id="matchForm" class="grid">
+      <label>Compétition<input name="competition" value="Instant League" required></label>
+      <label>Équipe domicile<input name="home" required placeholder="Ex. C. Palace"></label>
+      <label>Équipe extérieure<input name="away" required placeholder="Ex. Newcastle"></label>
+      <label>Date et heure<input name="kickoff" type="datetime-local"></label>
+      <button class="primary wide">Créer le match</button>
+    </form>
+    <hr>
+    <h2>Enregistrer des cotes</h2>
+    <form id="oddsForm" class="grid">
+      <label>Match<select name="matchId" id="oddsMatch" required></select></label>
+      <label>Marché<input name="market" required placeholder="1X2, Score exact, Over/Under…"></label>
+      <label>Sélection<input name="selection" required placeholder="1, X, 2 / 0-0 / Over 2.5"></label>
+      <label>Cote<input name="odd" type="number" min="1" step="0.01" placeholder="2.45"></label>
+      <label>Statut<select name="status"><option value="available">Disponible</option><option value="locked">Verrouillée</option><option value="suspended">Suspendue</option><option value="unavailable">Indisponible</option><option value="not_loaded">Non chargée</option></select></label>
+      <label>Phase<select name="phase"><option>PRE_MATCH</option><option>LIVE</option><option>POST_MATCH</option></select></label>
+      <button class="primary wide">Enregistrer la cote</button>
+    </form>
+    <hr>
+    <h2>Classement d'une équipe</h2>
+    <form id="standingForm" class="grid">
+      <label>Match de référence<select name="matchId" id="standingMatch" required></select></label>
+      <label>Équipe<input name="team" required></label>
+      <label>Position<input name="position" type="number" min="1"></label>
+      <label>Matchs joués<input name="played" type="number" min="0"></label>
+      <label>Victoires<input name="wins" type="number" min="0"></label>
+      <label>Nuls<input name="draws" type="number" min="0"></label>
+      <label>Défaites<input name="losses" type="number" min="0"></label>
+      <label>Buts pour<input name="gf" type="number" min="0"></label>
+      <label>Buts contre<input name="ga" type="number" min="0"></label>
+      <label>Points<input name="points" type="number" min="0"></label>
+      <label>Forme récente<input name="form" placeholder="V-N-D-V-N"></label>
+      <button class="primary wide">Enregistrer le classement</button>
+    </form>
+    <hr>
+    <h2>Résultat final</h2>
+    <form id="resultForm" class="grid">
+      <label>Match<select name="matchId" id="resultMatch" required></select></label>
+      <label>Buts domicile<input name="homeScore" type="number" min="0" required></label>
+      <label>Buts extérieur<input name="awayScore" type="number" min="0" required></label>
+      <label>Source<select name="source"><option value="observed">Observé sur le site</option><option value="manual">Saisie manuelle</option><option value="simulated">Simulation</option></select></label>
+      <button class="primary wide">Enregistrer le résultat</button>
+    </form>
+    <p id="message" role="status"></p>
+  </section>
+
+  <section id="matches" class="panel hidden">
+    <h2>Matchs enregistrés</h2><div id="matchList"></div>
+  </section>
+
+  <section id="data" class="panel hidden">
+    <h2>Base locale</h2><div class="stats" id="stats"></div>
+    <div class="actions">
+      <button id="exportJson">Exporter JSON</button>
+      <button id="exportCsv">Exporter les cotes CSV</button>
+      <label class="filebutton">Importer JSON<input id="importJson" type="file" accept="application/json"></label>
+    </div>
+    <p class="muted">Sauvegarde régulièrement tes données JSON. Effacer les données du navigateur ou désinstaller le PWA peut supprimer la base locale.</p>
+    <button id="clearData" class="danger">Effacer toutes les données</button>
+  </section>
+</main>
+<footer>MDG ODDS COLLECTOR 261 · Version PWA locale</footer>
+<script src="app.js"></script>
+</body></html>
